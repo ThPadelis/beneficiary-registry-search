@@ -1,0 +1,19 @@
+services:
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8087:80"
+    restart: unless-stopped
+    depends_on:
+      - pocketbase
+
+  pocketbase:
+      image: elestio/pocketbase:v0.29.1
+      restart: always
+      user: 0:0
+      ports:
+          - 8088:8090
+      volumes:
+          - ./data:/pb_data
